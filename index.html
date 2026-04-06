@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saber Digital - Portal para Adultos Mayores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos base para accesibilidad */
+        :root {
+            --font-size-base: 18px;
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-size: var(--font-size-base);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Modo Alto Contraste */
+        body.high-contrast {
+            --primary-color: #ffff00;
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast .card {
+            background-color: #111;
+            border: 2px solid #fff;
+        }
+
+        .high-contrast button {
+            background-color: #ffff00 !important;
+            color: #000 !important;
+            border: 2px solid #fff;
+        }
+
+        /* Tamaños de fuente dinámicos */
+        .font-lg { font-size: 1.25rem; }
+        .font-xl { font-size: 1.5rem; }
+        .font-2xl { font-size: 2rem; }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Enfoque para teclado (Accesibilidad) */
+        button:focus, a:focus {
+            outline: 4px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #22c55e;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Modal simple */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <!-- BARRA DE ACCESIBILIDAD (Header Superior) -->
+    <header class="bg-slate-800 text-white p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-bold">SaberDigital</span>
+            </div>
+            
+            <nav class="flex space-x-4 mt-2 sm:mt-0" aria-label="Herramientas de accesibilidad">
+                <button onclick="changeFontSize('increase')" class="bg-slate-700 px-4 py-2 rounded hover:bg-slate-600 border border-slate-500" aria-label="Aumentar tamaño de letra">
+                    A+ <span class="hidden sm:inline">Letra más grande</span>
+                </button>
+                <button onclick="changeFontSize('reset')" class="bg-slate-700 px-4 py-2 rounded hover:bg-slate-600 border border-slate-500" aria-label="Reiniciar tamaño de letra">
+                    A <span class="hidden sm:inline">Normal</span>
+                </button>
+                <button onclick="toggleContrast()" class="bg-yellow-500 text-black font-bold px-4 py-2 rounded hover:bg-yellow-400" aria-label="Cambiar a alto contraste">
+                    🌓 <span class="hidden sm:inline">Contraste</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- BIENVENIDA (Heurística: Relación con el mundo real) -->
+        <section class="mb-12 text-center">
+            <h1 class="text-4xl font-extrabold mb-4" id="welcomeTitle">¡Hola! ¿Qué te gustaría aprender hoy?</h1>
+            <p class="text-xl text-gray-600" id="welcomeSubtitle">Aprende a usar la tecnología paso a paso, sin prisas.</p>
+        </section>
+
+        <!-- SECCIÓN DE CURSOS (Interactividad) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Curso 1 -->
+            <article class="card p-6 flex flex-col items-center text-center">
+                <div class="text-6xl mb-4" aria-hidden="true">📱</div>
+                <h2 class="text-2xl font-bold mb-2">Usar WhatsApp</h2>
+                <p class="text-gray-600 mb-6">Aprende a enviar mensajes y hacer videollamadas con tu familia.</p>
+                <button onclick="openCourse('WhatsApp')" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-blue-700 transition">
+                    Empezar Lección
+                </button>
+            </article>
+
+            <!-- Curso 2 -->
+            <article class="card p-6 flex flex-col items-center text-center">
+                <div class="text-6xl mb-4" aria-hidden="true">📧</div>
+                <h2 class="text-2xl font-bold mb-2">Correo Electrónico</h2>
+                <p class="text-gray-600 mb-6">Envía fotos y documentos de forma segura a cualquier lugar.</p>
+                <button onclick="openCourse('Correo')" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-blue-700 transition">
+                    Empezar Lección
+                </button>
+            </article>
+
+            <!-- Curso 3 -->
+            <article class="card p-6 flex flex-col items-center text-center">
+                <div class="text-6xl mb-4" aria-hidden="true">🔒</div>
+                <h2 class="text-2xl font-bold mb-2">Seguridad Digital</h2>
+                <p class="text-gray-600 mb-6">Consejos para no caer en engaños y proteger tu dinero.</p>
+                <button onclick="openCourse('Seguridad')" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-blue-700 transition">
+                    Empezar Lección
+                </button>
+            </article>
+
+        </div>
+
+        <!-- FORMULARIO DE AYUDA (Heurística: Prevención de Errores) -->
+        <section class="mt-16 max-w-2xl mx-auto card p-8">
+            <h2 class="text-3xl font-bold mb-6 flex items-center">
+                <span class="mr-2">🙋‍♂️</span> ¿Necesitas ayuda personalizada?
+            </h2>
+            <form id="helpForm" class="space-y-6" onsubmit="handleForm(event)">
+                <div>
+                    <label for="userName" class="block font-bold mb-2">Tu nombre completo:</label>
+                    <input type="text" id="userName" required placeholder="Ejemplo: Juan Pérez"
+                        class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 outline-none">
+                    <p id="nameError" class="text-red-600 font-bold hidden">Por favor, escribe tu nombre para ayudarte.</p>
+                </div>
+                <div>
+                    <label for="userMsg" class="block font-bold mb-2">¿Cuál es tu duda?</label>
+                    <textarea id="userMsg" rows="3" required placeholder="Escribe aquí lo que no entiendas..."
+                        class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-green-700 transition">
+                    Enviar mi pregunta
+                </button>
+            </form>
+            <div id="formSuccess" class="hidden mt-4 p-4 bg-green-100 text-green-800 rounded-lg text-center font-bold">
+                ¡Gracias! Te responderemos muy pronto.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE CURSO (Heurística: Visibilidad del Estado) -->
+    <div id="courseModal" class="modal" role="dialog" aria-labelledby="modalTitle">
+        <div class="bg-white p-8 rounded-2xl max-w-xl w-full mx-4 shadow-2xl card">
+            <h2 id="modalTitle" class="text-3xl font-bold mb-4">Lección en curso</h2>
+            <p id="modalDesc" class="text-xl mb-6 text-gray-700">Estamos preparando tu clase...</p>
+            
+            <div class="mb-4 font-bold">Progreso de la clase:</div>
+            <div class="progress-bar mb-8">
+                <div id="pFill" class="progress-fill"></div>
+            </div>
+
+            <div class="flex space-x-4">
+                <button onclick="closeModal()" class="flex-1 bg-gray-200 py-4 rounded-xl font-bold text-lg hover:bg-gray-300">
+                    Cerrar
+                </button>
+                <button id="actionBtn" onclick="nextStep()" class="flex-1 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700">
+                    Siguiente paso
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA ACCESIBLE -->
+    <footer class="bg-slate-200 mt-20 py-10 border-t border-gray-300">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-xl font-bold mb-2">SaberDigital © 2024</p>
+            <p class="text-gray-600">Este portal ha sido diseñado para ser fácil de usar por todos.</p>
+            <div class="mt-4 flex justify-center space-x-6 text-blue-600 font-bold">
+                <a href="#" class="underline">Privacidad</a>
+                <a href="#" class="underline">Términos de uso</a>
+                <a href="#" class="underline">Mapa del sitio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- GESTIÓN DE ACCESIBILIDAD ---
+        let currentFontSize = 18;
+        
+        function changeFontSize(action) {
+            const body = document.getElementById('mainBody');
+            if (action === 'increase') {
+                currentFontSize += 2;
+                if (currentFontSize > 30) currentFontSize = 30;
+            } else {
+                currentFontSize = 18;
+            }
+            body.style.fontSize = currentFontSize + 'px';
+        }
+
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+            const isHigh = document.body.classList.contains('high-contrast');
+            // Feedback audible o visual para accesibilidad
+            console.log(isHigh ? "Modo alto contraste activado" : "Modo normal activado");
+        }
+
+        // --- GESTIÓN DE FORMULARIOS (Heurística: Prevención de errores) ---
+        function handleForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('userName').value;
+            const form = document.getElementById('helpForm');
+            const success = document.getElementById('formSuccess');
+
+            if (name.length < 3) {
+                document.getElementById('nameError').classList.remove('hidden');
+                return;
+            }
+
+            form.classList.add('hidden');
+            success.classList.remove('hidden');
+            
+            // Simular respuesta
+            setTimeout(() => {
+                form.reset();
+                form.classList.remove('hidden');
+                success.classList.add('hidden');
+            }, 5000);
+        }
+
+        // --- GESTIÓN DE CURSOS (Interactividad y Visibilidad) ---
+        let progress = 0;
+        
+        function openCourse(courseName) {
+            const modal = document.getElementById('courseModal');
+            document.getElementById('modalTitle').innerText = "Aprendiendo: " + courseName;
+            document.getElementById('modalDesc').innerText = "Paso 1: Abrir la aplicación en el teléfono.";
+            progress = 10;
+            updateProgress();
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('courseModal').style.display = 'none';
+            progress = 0;
+        }
+
+        function nextStep() {
+            if (progress < 100) {
+                progress += 30;
+                if (progress > 100) progress = 100;
+                updateProgress();
+
+                if (progress === 40) {
+                    document.getElementById('modalDesc').innerText = "Paso 2: Escribir el mensaje con el teclado.";
+                } else if (progress === 70) {
+                    document.getElementById('modalDesc').innerText = "Paso 3: Pulsar el botón verde de enviar.";
+                } else if (progress >= 100) {
+                    document.getElementById('modalDesc').innerText = "¡Excelente! Has terminado esta lección.";
+                    document.getElementById('actionBtn').innerText = "¡Lo logré!";
+                    document.getElementById('actionBtn').classList.replace('bg-blue-600', 'bg-green-600');
+                }
+            } else {
+                closeModal();
+                document.getElementById('actionBtn').innerText = "Siguiente paso";
+                document.getElementById('actionBtn').classList.replace('bg-green-600', 'bg-blue-600');
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('pFill').style.width = progress + '%';
+        }
+
+        // Cerrar modal al hacer clic fuera (Accesibilidad)
+        window.onclick = function(event) {
+            const modal = document.getElementById('courseModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
